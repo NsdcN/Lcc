@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 同一分支的新提交取消旧任务，节省 CI 分钟数
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: lint / typecheck / test / build + db
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lcc
+          POSTGRES_PASSWORD: lcc
+          POSTGRES_DB: lcc
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lcc -d lcc"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+
+    env:
+      DATABASE_URL: postgres://lcc:lcc@localhost:5432/lcc
+      NUXT_PUBLIC_API_BASE: http://localhost:8080/api/v1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test
+
+      - name: Build
+        run: npm run build
+
+      - name: Database migrate + seed
+        run: |
+          npm run db:init
+          npm run db:seed
+
+      - name: G0 acceptance (db only)
+        run: npm run check:w1 -- --db-only
+
+      - name: Data gates (report only until P1)
+        # W1 阶段数据量门必然不达标，这里只作为可观测输出，不阻塞合并
+        continue-on-error: true
+        run: npm run check:data

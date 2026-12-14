@@ -1,0 +1,4 @@
+# 可选：本机若已安装 pnpm，可直接用 pnpm 安装（package.json 的 workspaces 字段同时兼容 npm）
+packages:
+  - 'apps/*'
+  - 'packages/*'

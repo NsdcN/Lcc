@@ -1,0 +1,16 @@
+# 本地：只做反代，不做 TLS（浏览器访问 http://localhost）
+:80 {
+	encode zstd gzip
+	reverse_proxy api:8080
+}
+
+# 生产（备案通过后启用，把域名替换为实际域名）：
+# lichacha.com {
+# 	encode zstd gzip
+# 	reverse_proxy api:8080
+# 	header {
+# 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+# 		X-Content-Type-Options "nosniff"
+# 		Referrer-Policy "strict-origin-when-cross-origin"
+# 	}
+# }

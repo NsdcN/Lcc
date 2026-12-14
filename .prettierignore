@@ -1,0 +1,11 @@
+node_modules
+dist
+.nuxt
+.output
+coverage
+package-lock.json
+# Markdown 与 SQL 不做 Prettier 格式化：
+#   - Markdown 里的表格对齐由人工维护，自动格式化会产生大量无意义 diff
+#   - Prettier 无内置 SQL parser，遇到 .sql 会直接报错
+*.md
+*.sql

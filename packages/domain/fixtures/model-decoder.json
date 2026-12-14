@@ -1,0 +1,177 @@
+[
+  {
+    "input": "18650",
+    "expect": {
+      "parsed": true,
+      "formFactor": "cylindrical",
+      "diameterMm": 18,
+      "heightMm": 65,
+      "minConfidence": 0.9
+    },
+    "note": "IEC 五位数标准写法：Ø18 × 65.0mm"
+  },
+  {
+    "input": "21700",
+    "expect": {
+      "parsed": true,
+      "formFactor": "cylindrical",
+      "diameterMm": 21,
+      "heightMm": 70,
+      "minConfidence": 0.9
+    }
+  },
+  {
+    "input": "26650",
+    "expect": { "parsed": true, "diameterMm": 26, "heightMm": 65, "minConfidence": 0.9 }
+  },
+  {
+    "input": "14500",
+    "expect": { "parsed": true, "diameterMm": 14, "heightMm": 50, "minConfidence": 0.9 }
+  },
+  {
+    "input": "16340",
+    "expect": { "parsed": true, "diameterMm": 16, "heightMm": 34, "minConfidence": 0.9 }
+  },
+  {
+    "input": "10440",
+    "expect": { "parsed": true, "diameterMm": 10, "heightMm": 44, "minConfidence": 0.9 }
+  },
+  {
+    "input": "18350",
+    "expect": { "parsed": true, "diameterMm": 18, "heightMm": 35, "minConfidence": 0.9 }
+  },
+  {
+    "input": "20700",
+    "expect": { "parsed": true, "diameterMm": 20, "heightMm": 70, "minConfidence": 0.9 }
+  },
+  {
+    "input": "32700",
+    "expect": { "parsed": true, "diameterMm": 32, "heightMm": 70, "minConfidence": 0.9 }
+  },
+  {
+    "input": "32140",
+    "expect": { "parsed": true, "diameterMm": 32, "heightMm": 140, "minConfidence": 0.9 },
+    "note": "储能大圆柱，高度三位数按 ×0.1mm 还原"
+  },
+  {
+    "input": "40135",
+    "expect": { "parsed": true, "diameterMm": 40, "heightMm": 135, "minConfidence": 0.9 }
+  },
+  {
+    "input": "46800",
+    "expect": { "parsed": true, "diameterMm": 46, "heightMm": 80, "minConfidence": 0.9 },
+    "note": "4680 的 IEC 五位数写法"
+  },
+  {
+    "input": "4680",
+    "expect": { "parsed": true, "diameterMm": 46, "heightMm": 80, "minConfidence": 0.8 },
+    "note": "四位数简写：46 × 80mm"
+  },
+  {
+    "input": "2170",
+    "expect": { "parsed": true, "diameterMm": 21, "heightMm": 70, "minConfidence": 0.8 }
+  },
+  {
+    "input": "1865",
+    "expect": { "parsed": true, "diameterMm": 18, "heightMm": 65, "minConfidence": 0.8 }
+  },
+  {
+    "input": "ICR18650",
+    "expect": {
+      "parsed": true,
+      "formFactor": "cylindrical",
+      "chemistry": "LCO",
+      "diameterMm": 18,
+      "heightMm": 65,
+      "minConfidence": 1
+    }
+  },
+  {
+    "input": "INR18650",
+    "expect": { "parsed": true, "chemistry": "NCM", "diameterMm": 18, "heightMm": 65 }
+  },
+  {
+    "input": "IMR18650",
+    "expect": { "parsed": true, "chemistry": "LMO", "diameterMm": 18, "heightMm": 65 }
+  },
+  {
+    "input": "IFR26650",
+    "expect": {
+      "parsed": true,
+      "chemistry": "LFP",
+      "diameterMm": 26,
+      "heightMm": 65,
+      "minConfidence": 1
+    },
+    "note": "磷酸铁锂 26650"
+  },
+  {
+    "input": "IFR32700",
+    "expect": { "parsed": true, "chemistry": "LFP", "diameterMm": 32, "heightMm": 70 }
+  },
+  {
+    "input": "INR21700",
+    "expect": { "parsed": true, "chemistry": "NCM", "diameterMm": 21, "heightMm": 70 }
+  },
+  {
+    "input": "INR21700-50E",
+    "expect": {
+      "parsed": true,
+      "chemistry": "NCM",
+      "diameterMm": 21,
+      "heightMm": 70,
+      "vendorSeries": "50E"
+    }
+  },
+  {
+    "input": "inr21700-50e",
+    "expect": { "parsed": true, "diameterMm": 21, "heightMm": 70, "vendorSeries": "50E" },
+    "note": "小写输入应正常解析"
+  },
+  {
+    "input": "INR18650-30Q",
+    "expect": { "parsed": true, "diameterMm": 18, "heightMm": 65, "vendorSeries": "30Q" }
+  },
+  {
+    "input": "NCR18650B",
+    "expect": { "parsed": true, "diameterMm": 18, "heightMm": 65, "vendorSeries": "B" },
+    "note": "仅校验尺寸；按字母表会推得 LCO，但该厂商实际为镍基，化学体系以 datasheet 为准"
+  },
+  {
+    "input": "US18650VTC6",
+    "expect": {
+      "parsed": true,
+      "diameterMm": 18,
+      "heightMm": 65,
+      "vendorPrefix": "US",
+      "vendorSeries": "VTC6"
+    }
+  },
+  {
+    "input": "21700 50E",
+    "expect": { "parsed": true, "diameterMm": 21, "heightMm": 70, "maxConfidence": 0.6 },
+    "note": "带空格的组合输入走宽松兜底，置信度低"
+  },
+  {
+    "input": "26650 5000mAh",
+    "expect": { "parsed": true, "diameterMm": 26, "heightMm": 65, "maxConfidence": 0.6 },
+    "note": "混入容量单位时仍能提取型号代码"
+  },
+  {
+    "input": "ICP103450",
+    "expect": { "parsed": true, "formFactor": "prismatic" },
+    "note": "方形/软包六位尺寸代码，不映射圆柱尺寸"
+  },
+  {
+    "input": "ABC",
+    "expect": { "parsed": false }
+  },
+  {
+    "input": "xyz123",
+    "expect": { "parsed": false }
+  },
+  {
+    "input": "",
+    "expect": { "parsed": false }
+  }
+]

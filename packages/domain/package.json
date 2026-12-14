@@ -1,0 +1,21 @@
+{
+  "name": "@lcc/domain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "锂查查领域逻辑：型号命名解析、单位归一、参数校验（纯函数，无 IO）",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8"
+  }
+}

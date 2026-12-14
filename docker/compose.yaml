@@ -1,0 +1,61 @@
+# 本地环境：docker compose -f docker/compose.yaml up -d db
+# 完整栈：  docker compose -f docker/compose.yaml up -d --build
+# 边缘代理（需域名）：docker compose -f docker/compose.yaml --profile edge up -d
+name: lcc
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: lcc-db
+    environment:
+      POSTGRES_USER: lcc
+      POSTGRES_PASSWORD: lcc
+      POSTGRES_DB: lcc
+      # 统一 UTF8 + C collate：排序行为可预测，避免不同环境的字符集差异
+      POSTGRES_INITDB_ARGS: '--encoding=UTF8 --locale=C'
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U lcc -d lcc']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api.Dockerfile
+    container_name: lcc-api
+    environment:
+      NODE_ENV: production
+      PORT: '8080'
+      DATABASE_URL: postgres://lcc:lcc@db:5432/lcc
+    ports:
+      - '8080:8080'
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: lcc-edge
+    profiles: ['edge']
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
