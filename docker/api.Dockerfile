@@ -11,7 +11,11 @@ COPY package.json package-lock.json ./
 COPY apps/api/package.json ./apps/api/
 COPY apps/web/package.json ./apps/web/
 COPY packages/domain/package.json ./packages/domain/
-RUN npm ci --no-audit
+# --ignore-scripts 是必需的：
+#   - 根 prepare 会跑 husky，镜像内没有 .git
+#   - packages/web 的 postinstall 会跑 nuxt prepare，而此刻源码尚未拷入
+# API 镜像只用到 tsc 产物，不需要任何安装期脚本。
+RUN npm ci --no-audit --ignore-scripts
 
 COPY tsconfig.base.json ./
 COPY packages/domain ./packages/domain

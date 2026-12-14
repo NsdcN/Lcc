@@ -14,7 +14,9 @@ services:
       # 统一 UTF8 + C collate：排序行为可预测，避免不同环境的字符集差异
       POSTGRES_INITDB_ARGS: '--encoding=UTF8 --locale=C'
     ports:
-      - '5432:5432'
+      # 宿主端口默认 5433：本机 5432 常被其他项目的 postgres 占用。
+      # 如无冲突可设置 LCC_DB_PORT=5432 覆盖（compose 会读 shell 环境或 docker/.env）。
+      - '${LCC_DB_PORT:-5433}:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -34,7 +36,8 @@ services:
       PORT: '8080'
       DATABASE_URL: postgres://lcc:lcc@db:5432/lcc
     ports:
-      - '8080:8080'
+      # 宿主 8090：本机 8080 常被其他项目容器占用。可用 LCC_API_PORT 覆盖。
+      - '${LCC_API_PORT:-8090}:8080'
     depends_on:
       db:
         condition: service_healthy

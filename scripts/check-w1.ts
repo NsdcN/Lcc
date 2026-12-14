@@ -13,7 +13,9 @@
  *   npm run check:w1 -- --db-only   # 跳过 HTTP 检查
  */
 import { Client } from 'pg';
+import { loadDotEnv } from './lib/dotenv';
 
+loadDotEnv();
 const DATABASE_URL = process.env.DATABASE_URL ?? 'postgres://lcc:lcc@localhost:5432/lcc';
 const API_BASE = process.env.API_BASE ?? `http://localhost:${process.env.PORT ?? '8080'}`;
 

@@ -13,7 +13,9 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Client } from 'pg';
+import { loadDotEnv } from './lib/dotenv';
 
+loadDotEnv();
 const DATABASE_URL = process.env.DATABASE_URL ?? 'postgres://lcc:lcc@localhost:5432/lcc';
 const ROOT = process.cwd();
 

@@ -1,3 +1,5 @@
+import { loadDotEnv } from './dotenv';
+
 export interface AppEnv {
   nodeEnv: string;
   port: number;
@@ -10,6 +12,8 @@ export interface AppEnv {
  * 刻意不引 @nestjs/config —— W1 阶段少一个依赖就少一处升级负担（见选型分析 §7）。
  */
 export function loadEnv(): AppEnv {
+  loadDotEnv();
+
   const databaseUrl = process.env.DATABASE_URL ?? 'postgres://lcc:lcc@localhost:5432/lcc';
   const rawPort = process.env.PORT ?? '8080';
   const port = Number(rawPort);

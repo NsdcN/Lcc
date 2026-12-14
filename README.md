@@ -58,11 +58,14 @@ npm run db:up            # Docker 起 PG16（或改 .env 指向本机 PG）
 npm run db:init          # 执行 schema.sql 并登记迁移
 npm run db:seed          # 6 条示例数据
 
-npm run dev:api          # 终端 A → http://localhost:8080
+npm run dev:api          # 终端 A → http://localhost:8090
 npm run dev:web          # 终端 B → http://localhost:3000
 
 npm run check:w1         # G0 验收：健康检查 + 表/视图/函数/触发器
 ```
+
+> **端口约定（本机适配）**：5432 与 8080 已被其他项目占用，故 DB 映射到 **5433**、API 用 **8090**。
+> 两者都可用 `LCC_DB_PORT` / `LCC_API_PORT` 或 `.env` 覆盖，代码无硬编码依赖。详见 [W1 手册 §2](docs/runbooks/W1-周任务清单.md#2-快速开始)。
 
 当前可用接口：
 
