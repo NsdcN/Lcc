@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
 
 # 同一分支的新提交取消旧任务，节省 CI 分钟数
