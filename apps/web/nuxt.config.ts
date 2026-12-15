@@ -21,7 +21,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE ?? 'http://localhost:8080/api/v1',
+      // 兜底值与本机约定一致（8090）；.env 里的 NUXT_PUBLIC_API_BASE 优先
+      apiBase: process.env.NUXT_PUBLIC_API_BASE ?? 'http://localhost:8090/api/v1',
     },
   },
 });
