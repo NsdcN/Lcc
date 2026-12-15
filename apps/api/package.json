@@ -4,7 +4,7 @@
   "private": true,
   "description": "锂查查 API（NestJS 模块化单体，Public + Admin + Worker 同仓库）",
   "scripts": {
-    "dev": "tsx watch src/main.ts",
+    "dev": "tsc-watch -p tsconfig.build.json --onSuccess \"node dist/main.js\"",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
-    "@types/pg": "^8.11.10"
+    "@types/pg": "^8.11.10",
+    "tsc-watch": "^6.2.1"
   }
 }

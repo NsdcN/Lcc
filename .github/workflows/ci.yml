@@ -66,8 +66,16 @@ jobs:
           npm run db:init
           npm run db:seed
 
-      - name: G0 acceptance (db only)
-        run: npm run check:w1 -- --db-only
+      - name: G0 acceptance (boot built API and run full checks)
+        run: |
+          node apps/api/dist/main.js > api.log 2>&1 &
+          API_PID=$!
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8080/health > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run check:w1
+          kill $API_PID
 
       - name: Data gates (report only until P1)
         # W1 阶段数据量门必然不达标，这里只作为可观测输出，不阻塞合并
